@@ -726,7 +726,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
 <script>
 (function(){
  const dialog=document.getElementById('tsaScholarship'),form=document.getElementById('tsaScholarshipForm'),open=document.getElementById('tsaScholarshipOpen'),msg=form.querySelector('[role=status]'),btn=form.querySelector('[type=submit]');
- const expiry=Date.parse('2027-01-04T00:00:00+03:00'),key='tsa-scholarship-popup-2027';
+ const expiry=Date.parse('2027-01-04T00:00:00+03:00');
  const active=()=>Date.now()<expiry;
  let shown=false,previousOverflow='';
  function show(){if(!active()||shown)return;shown=true;dialog.hidden=false;dialog.setAttribute('aria-hidden','false');previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}
@@ -736,7 +736,11 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
  dialog.querySelector('.sp-close').onclick=close;
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shown)close();});
- setTimeout(show,1200);
+ // Open on every page load or restored page, without remembering dismissal.
+ let popupTimer;
+ function schedulePopup(){clearTimeout(popupTimer);popupTimer=setTimeout(show,500);}
+ window.addEventListener('pageshow',schedulePopup);
+ if(document.readyState==='complete')schedulePopup();
  let pendingId=null;
  form.addEventListener('submit',async e=>{
  e.preventDefault();if(btn.disabled)return;
