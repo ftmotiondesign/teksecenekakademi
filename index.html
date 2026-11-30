@@ -69,6 +69,20 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 @media(max-width:900px){.exam-quick-grid{grid-template-columns:1fr}.exam-fast-form{grid-template-columns:1fr 1fr}.exam-fast-form .exam-choice-row,.exam-fast-form .exam-fast-submit,.exam-fast-form .exam-fast-message{grid-column:1/-1}}
 @media(max-width:600px){.exam-quick{padding:18px 0}.exam-fast-form{grid-template-columns:1fr}.exam-fast-form>*{grid-column:1!important}.exam-choice-row{display:grid;grid-template-columns:repeat(3,1fr)}.exam-choice{justify-content:center;padding:10px 6px}}
 
+
+/* Full, uncropped scholarship campaign artwork; original managed slides remain separate. */
+.hero-slide.hero-scholarship{background:#211747;justify-content:center}
+.hero-slide.hero-scholarship::before{display:none}
+.hero-scholarship-link{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0 0 28px}
+.hero-scholarship-link img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+@media(max-width:600px){
+ .hero-slider:has(.hero-scholarship.active){min-height:0;aspect-ratio:auto;height:auto;padding-bottom:30px}
+ .hero-slider:has(.hero-scholarship.active) .hero-scholarship{position:relative;inset:auto}
+ .hero-scholarship-link{height:auto;padding:0}
+ .hero-scholarship-link img{height:auto;width:100%}
+ .hero-slider:has(.hero-scholarship.active) .hero-dots{bottom:9px}
+ .hero-slider:has(.hero-scholarship.active) .hero-arrow{width:28px;height:28px;font-size:18px;top:45%;background:#17134488}
+}
 </style>
 <style>#tsaScholarshipInline label{display:grid;gap:4px;font-size:13px;font-weight:bold}#tsaScholarshipInline .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tsaScholarshipInline select,#tsaScholarshipInline input{width:100%;min-width:0}#tsaScholarshipInline .sp-info{font-size:12px;line-height:1.5;margin:0}</style>
 </head>
@@ -85,7 +99,12 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 </header>
 
 <section class="hero-slider" id="heroSlider">
-  <article class="hero-slide active" style="background-image:url('bina.png')">
+  <article class="hero-slide hero-scholarship active" data-fixed-banner="scholarship">
+    <a class="hero-scholarship-link" href="#basvurular" aria-label="2-3 Ocak 2027 bursluluk sınavı başvurusu">
+      <img src="bursluluk-siniflar-2027.jpg" alt="Bursluluk Sınavı, 2-3 Ocak 2027, 10:00, 13:00, 16:00; 4, 5, 6, 7, 9, 10 ve 11. sınıflar. Hemen başvur!" fetchpriority="high">
+    </a>
+  </article>
+  <article class="hero-slide" style="background-image:url('bina.png')">
     <div class="container"><div class="hero-slide-content">
       <div class="tag">ŞEHZADELER • MANİSA</div>
       <h1>Geleceğin İçin <span>Tek Seçenek</span></h1>
@@ -478,7 +497,7 @@ window.addEventListener('tsa:site-content-updated',loadSiteContent);
 function loadManagedHero(){
  let slides=[];try{slides=JSON.parse(localStorage.getItem(HERO_KEY)||'[]')}catch(e){}
  if(!Array.isArray(slides)||!slides.length)return;
- const els=[...document.querySelectorAll('.hero-slide')];
+ const els=[...document.querySelectorAll('.hero-slide:not([data-fixed-banner])')];
  slides.slice(0,els.length).forEach((x,i)=>{
   const el=els[i]; if(!el)return;
   if(x.image)el.style.backgroundImage='url("'+String(x.image).replace(/"/g,'')+'")';
@@ -509,6 +528,11 @@ if(heroSlides.length){
  const restartHero=()=>{clearInterval(heroTimer);heroTimer=setInterval(nextHero,5500)};
  document.getElementById('heroNext').addEventListener('click',()=>{nextHero();restartHero()});
  document.getElementById('heroPrev').addEventListener('click',()=>{showHeroSlide(heroIndex-1);restartHero()});
+ let touchX=0,touchY=0;
+ const slider=document.getElementById('heroSlider');
+ slider.addEventListener('touchstart',e=>{if(e.touches[0]){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
+ slider.addEventListener('touchend',e=>{if(!e.changedTouches[0])return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){showHeroSlide(heroIndex+(dx<0?1:-1));restartHero();}},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(heroTimer);else restartHero();});
  restartHero();
 }
 const toTop=document.getElementById('toTop');
@@ -571,67 +595,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
 </script>
 
 
-<script data-mobile-hero-fix="1">
-(function(){
-  const slider = document.getElementById('heroSlider');
-  if(!slider) return;
 
-  const slides = Array.from(slider.querySelectorAll('.hero-slide'));
-  const dotsWrap = document.getElementById('heroDots');
-  const prev = document.getElementById('heroPrev');
-  const next = document.getElementById('heroNext');
-  if(slides.length < 2) return;
-
-  let index = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
-  let timer = null;
-  let startX = 0;
-  let startY = 0;
-
-  function render(i){
-    index = (i + slides.length) % slides.length;
-    slides.forEach((slide,n)=>slide.classList.toggle('active', n === index));
-    if(dotsWrap){
-      Array.from(dotsWrap.children).forEach((dot,n)=>dot.classList.toggle('active', n === index));
-    }
-  }
-
-  function startAuto(){
-    clearInterval(timer);
-    timer = setInterval(()=>render(index + 1), 5500);
-  }
-
-  if(prev){
-    prev.onclick = function(e){ e.preventDefault(); render(index - 1); startAuto(); };
-  }
-  if(next){
-    next.onclick = function(e){ e.preventDefault(); render(index + 1); startAuto(); };
-  }
-
-  slider.addEventListener('touchstart', function(e){
-    if(!e.touches || !e.touches[0]) return;
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-  }, {passive:true});
-
-  slider.addEventListener('touchend', function(e){
-    if(!e.changedTouches || !e.changedTouches[0]) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
-      render(index + (dx < 0 ? 1 : -1));
-      startAuto();
-    }
-  }, {passive:true});
-
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden) clearInterval(timer);
-    else startAuto();
-  });
-
-  render(index);
-  startAuto();
-})();
-</script>
 
 <script>
 (function(){
