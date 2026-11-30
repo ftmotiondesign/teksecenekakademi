@@ -681,5 +681,61 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
 })();
 </script>
 
+
+<style>
+#tsaScholarship{border:0;border-radius:20px;padding:0;width:min(510px,94vw);max-height:90dvh;overflow:auto;color:#292557;box-shadow:0 24px 90px #0005}
+#tsaScholarship::backdrop{background:#17152bb8}
+#tsaScholarship .sp-head{background:#292557;color:white;padding:22px 24px;text-align:center;position:relative}
+#tsaScholarship .sp-head h2{font-size:25px;margin:8px 0}#tsaScholarship .sp-head strong{color:#ffc66a;font-size:23px}
+#tsaScholarship .sp-close{position:absolute;right:10px;top:10px;border:0;background:#ffffff22;color:white;border-radius:50%;width:34px;height:34px;cursor:pointer}
+#tsaScholarship form{display:grid;gap:10px;padding:20px 24px}#tsaScholarship label{display:grid;gap:4px;font-size:13px;font-weight:bold}
+#tsaScholarship input,#tsaScholarship select{width:100%;min-width:0;border:1px solid #d6d7e0;border-radius:9px;padding:11px;background:white;color:#292557;font-size:16px}
+#tsaScholarship .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tsaScholarship .sp-submit{background:#f28a00;color:#292557;border:0;border-radius:10px;padding:13px;font-weight:bold;cursor:pointer}
+#tsaScholarship .sp-submit:disabled{opacity:.6}#tsaScholarship .sp-info{font-size:12px;line-height:1.5;margin:0}#tsaScholarship [role=status]{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#tsaScholarshipOpen{position:fixed;bottom:90px;left:12px;z-index:49;background:#292557;color:white;border:0;border-radius:24px;padding:12px 16px;font-weight:bold;box-shadow:0 4px 16px #0003;cursor:pointer}
+</style>
+<dialog id="tsaScholarship" aria-labelledby="sp-title">
+<div class="sp-head"><button class="sp-close" type="button" aria-label="Kapat">✕</button><small>TEK SEÇENEK AKADEMİ</small><h2 id="sp-title">Bursluluk Sınavı</h2><strong>2–3 Ocak 2027</strong><p style="margin:8px 0 0">10:00 · 13:00 · 16:00</p></div>
+<form id="tsaScholarshipForm">
+<label>Öğrenci adı soyadı<input name="ad" required maxlength="100" autocomplete="off"></label>
+<label>Veli adı soyadı<input name="veliAd" required maxlength="100"></label>
+<label>Veli telefonu<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="14" data-phone-mask placeholder="05xx xxx xx xx"></label>
+<label>Öğrencinin sınıfı<select name="sinif" required><option value="">Sınıf seçiniz</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option></select></label>
+<div class="sp-row"><label>Sınav tarihi<select name="tarih" required><option value="">Seçiniz</option><option>2 Ocak 2027</option><option>3 Ocak 2027</option></select></label><label>Sınav saati<select name="saat" required><option value="">Seçiniz</option><option>10:00</option><option>13:00</option><option>16:00</option></select></label></div>
+<p class="sp-info">Bilgileriniz sınav başvurunuzun değerlendirilmesi ve sizinle iletişim kurulması amacıyla Tek Seçenek Akademi'ye iletilir. Başvuruyu veli olarak yapınız. Seans tercihi kurum tarafından teyit edilir.</p>
+<button class="sp-submit" type="submit">Başvurumu Tamamla</button><div role="status" aria-live="polite"></div>
+</form></dialog>
+<button id="tsaScholarshipOpen" type="button" hidden>Bursluluk Başvurusu</button>
+<script>
+(function(){
+ const dialog=document.getElementById('tsaScholarship'),form=document.getElementById('tsaScholarshipForm'),open=document.getElementById('tsaScholarshipOpen'),msg=form.querySelector('[role=status]'),btn=form.querySelector('[type=submit]');
+ const expiry=Date.parse('2027-01-04T00:00:00+03:00'),key='tsa-scholarship-popup-2027';
+ const active=()=>Date.now()<expiry;
+ function show(){if(active()&&!dialog.open)dialog.showModal();}
+ if(!active())return;
+ open.hidden=false;open.onclick=show;
+ dialog.querySelector('.sp-close').onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{try{sessionStorage.setItem(key,'1')}catch(e){}});
+ let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch(e){}
+ if(!seen)setTimeout(show,2000);
+ let pendingId=null;
+ form.addEventListener('submit',async e=>{
+ e.preventDefault();if(btn.disabled)return;
+ if(!active()){msg.textContent='Başvuru dönemi sona erdi.';return;}
+ const f=new FormData(form),ad=String(f.get('ad')).trim(),veliAd=String(f.get('veliAd')).trim(),telefon=String(f.get('telefon')).trim();
+ if(!ad||!veliAd||!/^05\d{9}$/.test(telefon.replace(/\D/g,''))){msg.textContent='Lütfen ad soyad ve geçerli bir veli cep telefonu giriniz.';return;}
+ btn.disabled=true;msg.textContent='Başvurunuz gönderiliyor…';
+ try{
+ if(!window.TSAFirebaseApplicationsPublic)throw Error('Service not ready');
+ if(!pendingId)pendingId=crypto.randomUUID();
+ const app={id:pendingId,basvuruNo:'TSA-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+pendingId.slice(0,8).toUpperCase(),type:'Bursluluk',ad,veliAd,telefon,sinif:String(f.get('sinif')),program:'Bursluluk Sınavı',not:'Sınav tarihi: '+f.get('tarih')+' | Sınav saati: '+f.get('saat')+' | Kaynak: Ana sayfa popup',status:'Yeni Başvuru',createdAt:new Date().toISOString()};
+ await window.TSAFirebaseApplicationsPublic.submit(app);
+ msg.textContent='Başvurunuz alındı. Takip No: '+app.basvuruNo;form.reset();pendingId=null;
+ }catch(err){console.error('Bursluluk başvurusu:',err);msg.textContent='Başvuru gönderilemedi. Lütfen tekrar deneyiniz.';}finally{btn.disabled=false;}
+ });
+})();
+</script>
+
 </body>
 </html>
