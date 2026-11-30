@@ -713,6 +713,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
  function close(){if(!shown)return;shown=false;dialog.hidden=true;dialog.setAttribute('aria-hidden','true');document.body.style.overflow=previousOverflow;open.focus();}
  if(!active())return;
  open.hidden=false;open.onclick=show;
+ document.querySelectorAll('.hero-scholarship-link').forEach(link=>link.addEventListener('click',e=>{if(!active())return;e.preventDefault();show();}));
  dialog.querySelector('.sp-close').onclick=close;
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shown)close();});
