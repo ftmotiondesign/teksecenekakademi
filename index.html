@@ -70,18 +70,21 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 @media(max-width:600px){.exam-quick{padding:18px 0}.exam-fast-form{grid-template-columns:1fr}.exam-fast-form>*{grid-column:1!important}.exam-choice-row{display:grid;grid-template-columns:repeat(3,1fr)}.exam-choice{justify-content:center;padding:10px 6px}}
 
 
-/* Full, uncropped scholarship campaign artwork; original managed slides remain separate. */
+/* Responsive scholarship artwork: full width, native aspect ratio, no cropping. */
 .hero-slide.hero-scholarship{background:#211747;justify-content:center}
 .hero-slide.hero-scholarship::before{display:none}
-.hero-scholarship-link{border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0 0 28px}
-.hero-scholarship-link img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.hero-slider:has(.hero-scholarship.active){min-height:0;height:auto;aspect-ratio:auto;padding:0 0 26px;background:#211747}
+.hero-slider:has(.hero-scholarship.active) .hero-scholarship{position:relative;inset:auto;display:block;width:100%}
+.hero-scholarship-link{appearance:none;-webkit-appearance:none;display:block;border:0;border-radius:0;margin:0;padding:0;background:transparent;cursor:pointer;width:100%;height:auto;line-height:0}
+.hero-scholarship-link img{display:block;width:100%;max-width:none;height:auto;object-fit:contain}
+.hero-slider:has(.hero-scholarship.active) .hero-dots{bottom:8px}
+.hero-slider:has(.hero-scholarship.active) .hero-arrow{background:#17134499}
 @media(max-width:600px){
- .hero-slider:has(.hero-scholarship.active){min-height:0;aspect-ratio:auto;height:auto;padding-bottom:30px}
- .hero-slider:has(.hero-scholarship.active) .hero-scholarship{position:relative;inset:auto}
- .hero-scholarship-link{height:auto;padding:0}
- .hero-scholarship-link img{height:auto;width:100%}
- .hero-slider:has(.hero-scholarship.active) .hero-dots{bottom:9px}
- .hero-slider:has(.hero-scholarship.active) .hero-arrow{width:28px;height:28px;font-size:18px;top:45%;background:#17134488}
+ .hero-slider:has(.hero-scholarship.active){padding-bottom:24px}
+ .hero-slider:has(.hero-scholarship.active) .hero-arrow{width:28px;height:28px;font-size:18px}
+ .hero-slider:has(.hero-scholarship.active) .hero-prev{left:4px}
+ .hero-slider:has(.hero-scholarship.active) .hero-next{right:4px}
+ .hero-slider:has(.hero-scholarship.active) .hero-dots{bottom:7px}
 }
 </style>
 <style>#tsaScholarshipInline label{display:grid;gap:4px;font-size:13px;font-weight:bold}#tsaScholarshipInline .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tsaScholarshipInline select,#tsaScholarshipInline input{width:100%;min-width:0}#tsaScholarshipInline .sp-info{font-size:12px;line-height:1.5;margin:0}</style>
