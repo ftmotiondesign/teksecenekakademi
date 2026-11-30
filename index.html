@@ -683,8 +683,10 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
 
 
 <style>
-#tsaScholarship{border:0;border-radius:20px;padding:0;width:min(510px,94vw);max-height:90dvh;overflow:auto;color:#292557;box-shadow:0 24px 90px #0005}
-#tsaScholarship::backdrop{background:#17152bb8}
+#tsaScholarship{position:fixed;inset:0;z-index:2147483000;background:#17152bb8;display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto;overscroll-behavior:contain;color:#292557}
+#tsaScholarship[hidden],#tsaScholarshipOpen[hidden]{display:none!important}
+#tsaScholarship .sp-panel{width:100%;max-width:510px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 90px #0005;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){#tsaScholarship .sp-head{padding:14px 18px}#tsaScholarship form{padding:14px 16px;gap:8px}#tsaScholarship .sp-head h2{font-size:22px}#tsaScholarshipOpen{bottom:calc(85px + env(safe-area-inset-bottom,0px))}}
 #tsaScholarship .sp-head{background:#292557;color:white;padding:22px 24px;text-align:center;position:relative}
 #tsaScholarship .sp-head h2{font-size:25px;margin:8px 0}#tsaScholarship .sp-head strong{color:#ffc66a;font-size:23px}
 #tsaScholarship .sp-close{position:absolute;right:10px;top:10px;border:0;background:#ffffff22;color:white;border-radius:50%;width:34px;height:34px;cursor:pointer}
@@ -695,7 +697,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
 #tsaScholarship .sp-submit:disabled{opacity:.6}#tsaScholarship .sp-info{font-size:12px;line-height:1.5;margin:0}#tsaScholarship [role=status]{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 #tsaScholarshipOpen{position:fixed;bottom:90px;left:12px;z-index:49;background:#292557;color:white;border:0;border-radius:24px;padding:12px 16px;font-weight:bold;box-shadow:0 4px 16px #0003;cursor:pointer}
 </style>
-<dialog id="tsaScholarship" aria-labelledby="sp-title">
+<div id="tsaScholarship" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-hidden="true" hidden><div class="sp-panel">
 <div class="sp-head"><button class="sp-close" type="button" aria-label="Kapat">✕</button><small>TEK SEÇENEK AKADEMİ</small><h2 id="sp-title">Bursluluk Sınavı</h2><strong>2–3 Ocak 2027</strong><p style="margin:8px 0 0">10:00 · 13:00 · 16:00</p></div>
 <form id="tsaScholarshipForm">
 <label>Öğrenci adı soyadı<input name="ad" required maxlength="100" autocomplete="off"></label>
@@ -705,20 +707,22 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
 <div class="sp-row"><label>Sınav tarihi<select name="tarih" required><option value="">Seçiniz</option><option>2 Ocak 2027</option><option>3 Ocak 2027</option></select></label><label>Sınav saati<select name="saat" required><option value="">Seçiniz</option><option>10:00</option><option>13:00</option><option>16:00</option></select></label></div>
 <p class="sp-info">Bilgileriniz sınav başvurunuzun değerlendirilmesi ve sizinle iletişim kurulması amacıyla Tek Seçenek Akademi'ye iletilir. Başvuruyu veli olarak yapınız. Seans tercihi kurum tarafından teyit edilir.</p>
 <button class="sp-submit" type="submit">Başvurumu Tamamla</button><div role="status" aria-live="polite"></div>
-</form></dialog>
+</form></div></div>
 <button id="tsaScholarshipOpen" type="button" hidden>Bursluluk Başvurusu</button>
 <script>
 (function(){
  const dialog=document.getElementById('tsaScholarship'),form=document.getElementById('tsaScholarshipForm'),open=document.getElementById('tsaScholarshipOpen'),msg=form.querySelector('[role=status]'),btn=form.querySelector('[type=submit]');
  const expiry=Date.parse('2027-01-04T00:00:00+03:00'),key='tsa-scholarship-popup-2027';
  const active=()=>Date.now()<expiry;
- function show(){if(active()&&!dialog.open)dialog.showModal();}
+ let shown=false,previousOverflow='';
+ function show(){if(!active()||shown)return;shown=true;dialog.hidden=false;dialog.setAttribute('aria-hidden','false');previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}
+ function close(){if(!shown)return;shown=false;dialog.hidden=true;dialog.setAttribute('aria-hidden','true');document.body.style.overflow=previousOverflow;open.focus();}
  if(!active())return;
  open.hidden=false;open.onclick=show;
- dialog.querySelector('.sp-close').onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>{try{sessionStorage.setItem(key,'1')}catch(e){}});
- let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch(e){}
- if(!seen)setTimeout(show,2000);
+ dialog.querySelector('.sp-close').onclick=close;
+ dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shown)close();});
+ setTimeout(show,1200);
  let pendingId=null;
  form.addEventListener('submit',async e=>{
  e.preventDefault();if(btn.disabled)return;
@@ -728,7 +732,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
  btn.disabled=true;msg.textContent='Başvurunuz gönderiliyor…';
  try{
  if(!window.TSAFirebaseApplicationsPublic)throw Error('Service not ready');
- if(!pendingId)pendingId=crypto.randomUUID();
+ if(!pendingId)pendingId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
  const app={id:pendingId,basvuruNo:'TSA-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+pendingId.slice(0,8).toUpperCase(),type:'Bursluluk',ad,veliAd,telefon,sinif:String(f.get('sinif')),program:'Bursluluk Sınavı',not:'Sınav tarihi: '+f.get('tarih')+' | Sınav saati: '+f.get('saat')+' | Kaynak: Ana sayfa popup',status:'Yeni Başvuru',createdAt:new Date().toISOString()};
  await window.TSAFirebaseApplicationsPublic.submit(app);
  msg.textContent='Başvurunuz alındı. Takip No: '+app.basvuruNo;form.reset();pendingId=null;
