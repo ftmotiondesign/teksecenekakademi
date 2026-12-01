@@ -19,6 +19,12 @@ async function submitApplication(app){
     createdAt:String(app.createdAt||new Date().toISOString()),
     createdAtServer:serverTimestamp()
   };
+  if(app.tcKimlikNo && clean.type==='Bursluluk'){
+    if(location.protocol!=='https:')throw new Error('Kimlik bilgisi için HTTPS gereklidir.');
+    const tc=String(app.tcKimlikNo);
+    if(!/^[1-9][0-9]{10}$/.test(tc))throw new Error('Geçersiz T.C. kimlik numarası.');
+    clean.tcKimlikNo=tc;
+  }
   if(!clean.id || !clean.basvuruNo || !clean.ad || !clean.telefon) throw new Error('Başvuru bilgileri eksik.');
   await setDoc(doc(db,'applications',clean.id),clean);
   return clean;
