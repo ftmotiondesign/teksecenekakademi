@@ -138,7 +138,7 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 </section>
 
 <div class="top-actions"><div class="container action-grid">
-<a class="action-card" href="bursluluk/"><div class="ico">🏆</div><b>Bursluluk Sınavı</b><span>Başvuru formunu doldur, kaydını oluştur.</span></a>
+<a class="action-card" href="#bursluluk-formu" data-open-scholarship aria-haspopup="dialog"><div class="ico">🏆</div><b>Bursluluk Sınavı</b><span>Başvuru formunu doldur, kaydını oluştur.</span></a>
 <a class="action-card" href="deneme-sinavi/"><div class="ico">📝</div><b>Deneme Sınavı</b><span>Türkiye geneli ve kurum içi denemelere başvur.</span></a>
 <a class="action-card" href="on-kayit/"><div class="ico">🎓</div><b>Ön Kayıt</b><span>Program ve sınıf bilgilerini bırak, kurum seni arasın.</span></a>
 </div></div>
@@ -159,7 +159,7 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 
 <section id="basvurular" class="dark"><div class="container"><div class="section-head"><small>BAŞVURU MERKEZİ</small><h2>Tek Formda Hızlı Başvuru</h2><p>Başvurular yönetim paneline düşecek ve Yeni Başvuru → Arandı → Görüşüldü → Kayıt Oldu / Kayıt Olmadı şeklinde takip edilecek.</p></div><div class="forms">
 <div class="form-card"><h3>🎓 Ön Kayıt</h3><p>Program hakkında bilgi almak ve kurum tarafından aranmak için.</p><form class="form-grid app-form" data-type="Ön Kayıt"><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><input name="telefon" type="tel" inputmode="numeric" required placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><select name="program"><option>Genel Bilgi</option><option>LGS</option><option>TYT / AYT</option><option>YDT</option><option>İngilizce</option><option>Deneme Kulübü</option></select><textarea name="not" placeholder="Notunuz (isteğe bağlı)"></textarea><button class="btn orange form-logo-btn" type="submit"><img src="logo.png" alt="Tek Seçenek Akademi"><span>Ön Kayıt Oluştur</span></button><div class="form-message"></div></form></div>
-<div class="form-card"><h3>🏆 Bursluluk Başvurusu</h3><p>Bursluluk sınavı için öğrenci ve veli bilgilerini kaydedin.</p><div class="tsa-scholarship-shared" data-tsa-scholarship="inline"></div></div>
+<div class="form-card"><h3>🏆 Bursluluk Başvurusu</h3><p>Bursluluk sınavı için öğrenci ve veli bilgilerini kaydedin.</p><div id="bursluluk-formu" class="tsa-scholarship-shared" data-tsa-scholarship="inline" style="scroll-margin-top:100px"></div></div>
 <div class="form-card"><h3>📝 Deneme Sınavı</h3><p>Türkiye geneli veya kurum içi deneme sınavlarına katılmak için.</p><form class="form-grid app-form" data-type="Deneme Sınavı"><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><input name="telefon" type="tel" inputmode="numeric" required placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><select name="program"><option>Türkiye Geneli Deneme</option><option>Deneme Kulübü 70</option><option>Deneme Kulübü 120</option></select><textarea name="not" placeholder="Notunuz"></textarea><button class="btn orange form-logo-btn" type="submit"><img src="logo.png" alt="Tek Seçenek Akademi"><span>Deneme Başvurusu Yap</span></button><div class="form-message"></div></form></div>
 </div></div></section>
 
@@ -704,6 +704,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
  function close(){if(!shown)return;shown=false;dialog.hidden=true;dialog.setAttribute('aria-hidden','true');document.body.style.overflow=previousOverflow;open.focus({preventScroll:true});}
  if(!active())return;
  open.hidden=false;open.onclick=show;
+ document.querySelectorAll('[data-open-scholarship]').forEach(link=>link.addEventListener('click',e=>{if(active()&&document.querySelector('#tsaScholarshipForm')){e.preventDefault();show();}}));
  document.querySelectorAll('.hero-scholarship-link').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(active())show();}));
  dialog.querySelector('.sp-close').onclick=close;
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
