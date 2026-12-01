@@ -102,7 +102,7 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 
 <section id="basvurular" class="dark"><div class="container"><div class="section-head"><small>BAŞVURU MERKEZİ</small><h2>Tek Formda Hızlı Başvuru</h2><p>Başvurular yönetim paneline düşecek ve Yeni Başvuru → Arandı → Görüşüldü → Kayıt Oldu / Kayıt Olmadı şeklinde takip edilecek.</p></div><div class="forms">
 <div class="form-card"><h3>🎓 Ön Kayıt</h3><p>Program hakkında bilgi almak ve kurum tarafından aranmak için.</p><form class="form-grid app-form" data-type="Ön Kayıt"><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" value="05" placeholder="Öğrenci Cep Telefonu"><input name="telefon" type="tel" inputmode="numeric" value="05" required placeholder="Veli Telefon"><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><select name="program"><option>Genel Bilgi</option><option>LGS</option><option>TYT / AYT</option><option>YDT</option><option>İngilizce</option><option>Deneme Kulübü</option></select><textarea name="not" placeholder="Notunuz (isteğe bağlı)"></textarea><button class="btn orange form-logo-btn" type="submit"><img src="logo.png" alt="Tek Seçenek Akademi"><span>Ön Kayıt Oluştur</span></button><div class="form-message"></div></form></div>
-<div class="form-card"><h3>🏆 Bursluluk Başvurusu</h3><p>Bursluluk sınavı için öğrenci ve veli bilgilerini kaydedin.</p><form class="form-grid app-form" data-type="Bursluluk"><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" value="05" placeholder="Öğrenci Cep Telefonu"><input name="telefon" type="tel" inputmode="numeric" value="05" required placeholder="Veli Telefon"><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option></select><select name="ilce" id="bursIlce" required><option value="">İlçe Seçin</option><option>Ahmetli</option><option>Akhisar</option><option>Alaşehir</option><option>Demirci</option><option>Gölmarmara</option><option>Gördes</option><option>Kırkağaç</option><option>Köprübaşı</option><option>Kula</option><option>Salihli</option><option>Sarıgöl</option><option>Saruhanlı</option><option>Selendi</option><option>Soma</option><option>Şehzadeler</option><option>Turgutlu</option><option>Yunusemre</option></select><select name="okul" id="bursOkul" required disabled><option value="">Önce ilçe seçin</option></select><input name="okulDiger" id="bursOkulDiger" placeholder="Okul adını yazın" style="display:none"><textarea name="not" placeholder="Notunuz"></textarea><button class="btn orange form-logo-btn" type="submit"><img src="logo.png" alt="Tek Seçenek Akademi"><span>Bursluluk Başvurusu Yap</span></button><div class="form-message"></div></form></div>
+<div class="form-card"><h3>🏆 Bursluluk Başvurusu</h3><p>Bursluluk sınavı için öğrenci ve veli bilgilerini kaydedin.</p><div class="tsa-scholarship-shared" data-tsa-scholarship="inline"></div></div>
 <div class="form-card"><h3>📝 Deneme Sınavı</h3><p>Türkiye geneli veya kurum içi deneme sınavlarına katılmak için.</p><form class="form-grid app-form" data-type="Deneme Sınavı"><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" value="05" placeholder="Öğrenci Cep Telefonu"><input name="telefon" type="tel" inputmode="numeric" value="05" required placeholder="Veli Telefon"><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><select name="program"><option>Türkiye Geneli Deneme</option><option>Deneme Kulübü 70</option><option>Deneme Kulübü 120</option></select><textarea name="not" placeholder="Notunuz"></textarea><button class="btn orange form-logo-btn" type="submit"><img src="logo.png" alt="Tek Seçenek Akademi"><span>Deneme Başvurusu Yap</span></button><div class="form-message"></div></form></div>
 </div></div></section>
 
@@ -472,7 +472,7 @@ toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefault();window.location.href='index.html';});
 </script>
 <script type="module" src="firebase-announcements-public.js?v=1"></script>
-<script type="module" src="firebase-applications-public.js?v=1"></script>
+<script type="module" src="firebase-applications-public.js?v=2"></script>
 <script type="module" src="firebase-portal-public.js?v=1"></script>
 <script type="module" src="firebase-result-categories-public.js?v=1"></script>
 <script type="module" src="firebase-simple-content-public.js?v=1"></script>
@@ -594,5 +594,44 @@ window.addEventListener('DOMContentLoaded',function(){
   if(el)setTimeout(function(){el.scrollIntoView({behavior:'auto',block:'start'});},50);
 });
 </script>
+<style>
+#tsaSuccessDialog{border:0;border-radius:22px;padding:0;width:min(420px,calc(100% - 32px));max-width:420px;max-height:calc(100dvh - 32px);overflow:hidden;color:#292557;background:#fff;box-shadow:0 24px 80px #0005;text-align:center;font-family:Arial,sans-serif}
+#tsaSuccessDialog::backdrop{background:#17152bb8}
+#tsaSuccessDialog .tsa-success-content{position:relative;z-index:1;padding:30px 24px;overflow:auto;max-height:calc(100dvh - 32px)}
+#tsaSuccessDialog .tsa-success-icon{display:grid;place-items:center;margin:0 auto 14px;width:70px;height:70px;border-radius:50%;background:#e8f6ed;color:#20834b;font-size:38px;font-weight:bold}
+#tsaSuccessDialog h2{font-size:24px;margin:0 0 10px;color:#292557}
+#tsaSuccessDialog p{font-size:15px;line-height:1.5;margin:8px 0;color:#51536b}
+#tsaSuccessDialog .tsa-success-code{display:block;padding:13px;margin:14px 0;background:#f5f4fa;border-radius:10px;font-size:17px;overflow-wrap:anywhere;color:#292557}
+#tsaSuccessDialog button{width:100%;padding:13px;border:0;border-radius:12px;background:#f28a00;color:#292557;font-size:16px;font-weight:bold;cursor:pointer}
+#tsaSuccessDialog .tsa-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#tsaSuccessDialog .tsa-confetti i{position:absolute;top:-18px;left:var(--x);width:8px;height:12px;background:var(--c);border-radius:2px;animation:tsaConfettiFall var(--d) var(--delay) ease-in forwards;opacity:0}
+@keyframes tsaConfettiFall{0%{opacity:1;transform:translate3d(0,-10px,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),520px,0) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){#tsaSuccessDialog .tsa-confetti{display:none}}
+</style>
+<dialog id="tsaSuccessDialog" aria-labelledby="tsaSuccessTitle">
+<div class="tsa-confetti" aria-hidden="true"></div>
+<div class="tsa-success-content"><div class="tsa-success-icon" aria-hidden="true">✓</div><h2 id="tsaSuccessTitle">Başvurunuz Alındı!</h2><p>Bursluluk sınavı başvurunuz başarıyla kaydedildi.</p><p>Başvuru takip numaranız</p><strong class="tsa-success-code"></strong><p>Lütfen takip numaranızı saklayın. Seans tercihiniz kurum tarafından teyit edilecektir.</p><button type="button" autofocus>Tamam</button></div>
+</dialog>
+<script>
+(function(){
+ const d=document.getElementById('tsaSuccessDialog'),conf=d.querySelector('.tsa-confetti'),code=d.querySelector('.tsa-success-code');
+ let previousFocus=null;
+ d.querySelector('button').addEventListener('click',()=>d.close());
+ d.addEventListener('close',()=>{conf.replaceChildren();if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});});
+ window.tsaShowScholarshipSuccess=function(no){
+  code.textContent=String(no||'');previousFocus=document.activeElement;
+  if(!d.open)d.showModal();
+  conf.replaceChildren();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const colors=['#f28a00','#292557','#ffd05c','#36a86b','#5d8ce5','#ef6788'];
+   const pieces=document.createDocumentFragment();
+   for(let i=0;i<55;i++){const p=document.createElement('i');p.style.setProperty('--x',Math.random()*100+'%');p.style.setProperty('--c',colors[i%colors.length]);p.style.setProperty('--d',(1.4+Math.random()*1.4)+'s');p.style.setProperty('--delay',Math.random()*.65+'s');p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*1080-540)+'deg');pieces.appendChild(p);}
+   conf.appendChild(pieces);
+  }
+ };
+})();
+</script>
+
+<script src="/scholarship-form.js?v=1"></script>
 </body>
 </html>
