@@ -198,7 +198,7 @@ if(sessionStorage.getItem('tsa_admin_session_v1')!=='1'&&localStorage.getItem('t
 <section id="applications" class="section"><div class="box">
 <div class="section-head"><div><h2>Başvurular</h2><small>Ön kayıt, bursluluk, deneme ve seviye tespit.</small></div><button class="secondary" id="exportApps">CSV Dışa Aktar</button></div>
 <div class="toolbar"><input id="appSearch" placeholder="Ad, telefon, başvuru no ara"><select id="appType"><option value="">Tüm Türler</option><option>Ön Kayıt</option><option>Bursluluk</option><option>Deneme Sınavı</option><option>Seviye Tespit</option></select><select id="appStatus"><option value="">Tüm Durumlar</option><option>Yeni Başvuru</option><option>Arandı</option><option>Görüşüldü</option><option>Kayıt Oldu</option><option>Kayıt Olmadı</option></select></div>
-<div class="table-wrap"><table class="table"><thead><tr><th>Başvuru Tarihi</th><th>No/Tür</th><th>Öğrenci Ad Soyad</th><th>Veli Ad Soyad</th><th>Veli Telefonu</th><th>2. Telefon</th><th>Sınıf</th><th>Sınav Tarihi</th><th>Sınav Saati</th><th>İlçe / Okul</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="appsBody"></tbody></table></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Başvuru Tarihi</th><th>No/Tür</th><th>Öğrenci Ad Soyad</th><th>T.C. Kimlik No</th><th>Veli Ad Soyad</th><th>Veli Telefonu</th><th>2. Telefon</th><th>Sınıf</th><th>Sınav Tarihi</th><th>Sınav Saati</th><th>İlçe / Okul</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="appsBody"></tbody></table></div>
 </div></section>
 
 <section id="people" class="section">
@@ -675,7 +675,7 @@ function updateFirebaseSystemStatus(){
 function appExamDate(x){var m=String(x.not||'').match(/Sınav tarihi:\s*([^|]+)/i);return x.sinavTarihi||(m?m[1].trim():'');}
 function appExamTime(x){var m=String(x.not||'').match(/Sınav saati:\s*([^|]+)/i);return x.sinavSaati||(m?m[1].trim():'');}
 function appSecondPhone(x){var m=String(x.not||'').match(/2\. telefon:\s*([^|]+)/i);return x.ikinciTelefon||(m?m[1].trim():'');}
-function renderApps(){var q=el('appSearch').value.toLowerCase(),type=el('appType').value,status=el('appStatus').value;var a=get(APP_KEY,[]).filter(function(x){return(!q||[x.ad,x.veliAd,x.telefon,appSecondPhone(x),x.okul,x.basvuruNo,appExamDate(x),appExamTime(x)].join(' ').toLowerCase().indexOf(q)>-1)&&(!type||x.type===type)&&(!status||x.status===status)});el('appsBody').innerHTML=a.length?a.map(function(x){return '<tr><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('tr-TR'):'-')+'</td><td><b>'+esc(x.basvuruNo)+'</b><br>'+esc(x.type)+'</td><td>'+esc(x.ad||'-')+'</td><td>'+esc(x.veliAd||'-')+'</td><td>'+esc(x.telefon)+'</td><td>'+esc(appSecondPhone(x)||'-')+'</td><td>'+esc(x.sinif)+'</td><td>'+esc(appExamDate(x)||'-')+'</td><td>'+esc(appExamTime(x)||'-')+'</td><td><b>'+esc(x.ilce||'-')+'</b><br><small>'+esc(x.okul||'-')+'</small></td><td><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-status="'+esc(x.id)+'"><option'+(x.status==='Yeni Başvuru'?' selected':'')+'>Yeni Başvuru</option><option'+(x.status==='Arandı'?' selected':'')+'>Arandı</option><option'+(x.status==='Görüşüldü'?' selected':'')+'>Görüşüldü</option><option'+(x.status==='Kayıt Oldu'?' selected':'')+'>Kayıt Oldu</option><option'+(x.status==='Kayıt Olmadı'?' selected':'')+'>Kayıt Olmadı</option></select><button class="primary" data-saveapp="'+esc(x.id)+'">Kaydet</button></div></td><td><button class="danger" data-delapp="'+esc(x.id)+'">Sil</button></td></tr>'}).join(''):'<tr><td colspan="12" class="empty">Başvuru bulunamadı.</td></tr>'}
+function renderApps(){var q=el('appSearch').value.toLowerCase(),type=el('appType').value,status=el('appStatus').value;var a=get(APP_KEY,[]).filter(function(x){return(!q||[x.ad,x.veliAd,x.telefon,appSecondPhone(x),x.okul,x.basvuruNo,appExamDate(x),appExamTime(x)].join(' ').toLowerCase().indexOf(q)>-1)&&(!type||x.type===type)&&(!status||x.status===status)});el('appsBody').innerHTML=a.length?a.map(function(x){return '<tr><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('tr-TR'):'-')+'</td><td><b>'+esc(x.basvuruNo)+'</b><br>'+esc(x.type)+'</td><td>'+esc(x.ad||'-')+'</td><td>'+(x.tcKimlikVar?'<button type="button" class="secondary" data-tc-read="'+esc(x.id)+'">Göster</button>':'-')+'</td><td>'+esc(x.veliAd||'-')+'</td><td>'+esc(x.telefon)+'</td><td>'+esc(appSecondPhone(x)||'-')+'</td><td>'+esc(x.sinif)+'</td><td>'+esc(appExamDate(x)||'-')+'</td><td>'+esc(appExamTime(x)||'-')+'</td><td><b>'+esc(x.ilce||'-')+'</b><br><small>'+esc(x.okul||'-')+'</small></td><td><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-status="'+esc(x.id)+'"><option'+(x.status==='Yeni Başvuru'?' selected':'')+'>Yeni Başvuru</option><option'+(x.status==='Arandı'?' selected':'')+'>Arandı</option><option'+(x.status==='Görüşüldü'?' selected':'')+'>Görüşüldü</option><option'+(x.status==='Kayıt Oldu'?' selected':'')+'>Kayıt Oldu</option><option'+(x.status==='Kayıt Olmadı'?' selected':'')+'>Kayıt Olmadı</option></select><button class="primary" data-saveapp="'+esc(x.id)+'">Kaydet</button></div></td><td><button class="danger" data-delapp="'+esc(x.id)+'">Sil</button></td></tr>'}).join(''):'<tr><td colspan="13" class="empty">Başvuru bulunamadı.</td></tr>'}
 
 function renderPeople(){
  var q=(el('peopleSearch')?el('peopleSearch').value:'').toLowerCase();
@@ -1857,12 +1857,21 @@ window.addEventListener('load',function(){setTimeout(updateFirebaseSystemStatus,
 </script>
 <script type="module" src="firebase-admin-users.js?v=2"></script>
 <script type="module" src="firebase-announcements-admin.js?v=6"></script>
-<script type="module" src="firebase-applications-admin.js?v=3"></script>
+<script type="module" src="firebase-applications-admin.js?v=4"></script>
 <script type="module" src="firebase-results-admin.js?v=4"></script>
 <script type="module" src="firebase-portal-admin.js?v=4"></script>
 <script type="module" src="firebase-result-categories-admin.js?v=2"></script>
 <script type="module" src="firebase-simple-content-admin.js?v=2"></script>
 <script type="module" src="firebase-site-admin.js?v=6"></script>
 <script type="module" src="firebase-gallery-admin.js?v=5"></script>
+<script>
+document.addEventListener('click',async function(e){
+ const b=e.target.closest('[data-tc-read]');if(!b||b.disabled)return;
+ b.disabled=true;
+ try{const tc=await window.TSAFirebaseApplications.readIdentity(b.dataset.tcRead);alert(tc?'Öğrencinin T.C. Kimlik No: '+tc:'Kimlik numarası kayıtlı değil.');}
+ catch(err){alert('Kimlik bilgisi görüntülenemedi. Yetkili oturum ve HTTPS bağlantısını kontrol edin.');}
+ finally{b.disabled=false;}
+});
+</script>
 </body>
 </html>
