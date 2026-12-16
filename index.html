@@ -530,40 +530,48 @@ function loadManagedHero(){
 loadManagedHero();
 window.addEventListener('tsa:hero-updated',loadManagedHero);
 window.addEventListener('tsa:settings-updated',applySiteSettings);
-function applyScholarshipBanner(){
- const img=document.querySelector('.hero-scholarship-link img');
- if(!img)return;
- const fallback='bursluluk-banner-yeni-2027.jpg';
- let settings={};try{settings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){}
- const url=String(settings.scholarshipBannerImage||'');
- const target=/^https:\/\/res\.cloudinary\.com\//i.test(url)?url:fallback;
- img.onerror=function(){img.onerror=null;img.src=fallback;};
- if(img.getAttribute('src')!==target)img.src=target;
-}
-window.addEventListener('tsa:settings-updated',applyScholarshipBanner);
-applyScholarshipBanner();
-const heroSlides=[...document.querySelectorAll('.hero-slide')];
 const heroDots=document.getElementById('heroDots');
-let heroIndex=0,heroTimer=null;
+const scholarshipOriginal=document.querySelector('.hero-slide[data-fixed-banner="scholarship"]');
+let heroSlides=[],heroIndex=0,heroTimer=null;
 function showHeroSlide(i){
  if(!heroSlides.length)return;
  heroIndex=(i+heroSlides.length)%heroSlides.length;
  heroSlides.forEach((s,n)=>s.classList.toggle('active',n===heroIndex));
  [...heroDots.children].forEach((d,n)=>d.classList.toggle('active',n===heroIndex));
 }
-if(heroSlides.length){
- heroSlides.forEach((_,i)=>{const b=document.createElement('button');b.className='hero-dot'+(i===0?' active':'');b.setAttribute('aria-label',(i+1)+'. banner');b.addEventListener('click',()=>{showHeroSlide(i);restartHero()});heroDots.appendChild(b)});
- const nextHero=()=>showHeroSlide(heroIndex+1);
- const restartHero=()=>{clearInterval(heroTimer);heroTimer=setInterval(nextHero,5500)};
- document.getElementById('heroNext').addEventListener('click',()=>{nextHero();restartHero()});
- document.getElementById('heroPrev').addEventListener('click',()=>{showHeroSlide(heroIndex-1);restartHero()});
- let touchX=0,touchY=0;
+const nextHero=()=>showHeroSlide(heroIndex+1);
+const restartHero=()=>{clearInterval(heroTimer);if(!document.hidden&&heroSlides.length>1)heroTimer=setInterval(nextHero,5500)};
+function applyScholarshipBanner(){
+ if(!scholarshipOriginal)return;
+ const fallback='bursluluk-banner-yeni-2027.jpg';
+ let settings={};try{settings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){}
+ let urls=Array.isArray(settings.scholarshipBannerImages)?settings.scholarshipBannerImages:[settings.scholarshipBannerImage||fallback];
+ urls=[...new Set(urls.filter(u=>typeof u==='string'&&(u===fallback||/^https:\/\/res\.cloudinary\.com\//i.test(u))))].slice(0,10);
+ if(!urls.length)urls=[fallback];
+ document.querySelectorAll('[data-scholarship-extra]').forEach(s=>s.remove());
+ let prev=scholarshipOriginal;
+ urls.forEach((url,i)=>{
+  const slide=i===0?scholarshipOriginal:scholarshipOriginal.cloneNode(true);
+  if(i){slide.setAttribute('data-scholarship-extra','1');slide.classList.remove('active');prev.after(slide);prev=slide;}
+  const img=slide.querySelector('img');
+  img.onerror=function(){img.onerror=null;img.src=fallback;};
+  if(img.getAttribute('src')!==url)img.src=url;
+ });
+ heroSlides=[...document.querySelectorAll('.hero-slide')];
+ heroDots.replaceChildren();
+ heroSlides.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.className='hero-dot';b.setAttribute('aria-label',(i+1)+'. banner');b.addEventListener('click',()=>{showHeroSlide(i);restartHero()});heroDots.appendChild(b)});
+ showHeroSlide(0);restartHero();
+}
+window.addEventListener('tsa:settings-updated',applyScholarshipBanner);
+applyScholarshipBanner();
+document.getElementById('heroNext').addEventListener('click',()=>{nextHero();restartHero()});
+document.getElementById('heroPrev').addEventListener('click',()=>{showHeroSlide(heroIndex-1);restartHero()});
+let touchX=0,touchY=0;
  const slider=document.getElementById('heroSlider');
  slider.addEventListener('touchstart',e=>{if(e.touches[0]){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
  slider.addEventListener('touchend',e=>{if(!e.changedTouches[0])return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){showHeroSlide(heroIndex+(dx<0?1:-1));restartHero();}},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(heroTimer);else restartHero();});
- restartHero();
-}
+
 const toTop=document.getElementById('toTop');
 window.addEventListener('scroll',()=>{if(window.scrollY>500)toTop.classList.add('show');else toTop.classList.remove('show')});
 toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
@@ -733,7 +741,7 @@ document.getElementById('siteLogo').addEventListener('click',e=>{e.preventDefaul
  if(!active())return;
  open.hidden=false;open.onclick=show;
  document.querySelectorAll('[data-open-scholarship]').forEach(link=>link.addEventListener('click',e=>{if(active()&&document.querySelector('#tsaScholarshipForm')){e.preventDefault();show();}}));
- document.querySelectorAll('.hero-scholarship-link').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(active())show();}));
+ document.getElementById('heroSlider').addEventListener('click',e=>{if(e.target.closest('.hero-scholarship-link')){e.preventDefault();if(active())show();}});
  dialog.querySelector('.sp-close').onclick=close;
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shown)close();});
