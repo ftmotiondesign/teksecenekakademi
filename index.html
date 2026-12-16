@@ -89,6 +89,21 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
 }
 </style>
 <style>#tsaScholarshipInline label{display:grid;gap:4px;font-size:13px;font-weight:bold}#tsaScholarshipInline .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tsaScholarshipInline select,#tsaScholarshipInline input{width:100%;min-width:0}#tsaScholarshipInline .sp-info{font-size:12px;line-height:1.5;margin:0}</style>
+<style id="tsa-desktop-banner-layout">
+@media (min-width: 901px) {
+  #heroSlider.hero-slider {
+    width:94%; max-width:1400px; margin:22px auto 0;
+    border-radius:26px; min-height:clamp(360px,58vh,540px);
+  }
+  #heroSlider.hero-slider:has(.hero-scholarship.active) {
+    min-height:0; height:auto; padding:0 0 26px;
+  }
+  #heroSlider .hero-scholarship-link img {
+    width:100%; height:auto; max-height:min(64vh,640px);
+    object-fit:contain; object-position:center;
+  }
+}
+</style>
 </head>
 <body>
 <header>
