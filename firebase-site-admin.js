@@ -109,16 +109,19 @@ async function loadAll(){
   await loadSettings();
 }
 
-async function saveScholarshipBanner(url){
+async function saveScholarshipBanner(urls){
   await requireAdmin();
-  const value=String(url||'');
-  if(value&&!/^https:\/\/res\.cloudinary\.com\//i.test(value))throw new Error('Geçersiz görsel adresi.');
-  await setDoc(doc(db,'siteConfig','settings'),{scholarshipBannerImage:value,updatedAt:serverTimestamp()},{merge:true});
+  const fallback='bursluluk-banner-yeni-2027.jpg';
+  const list=Array.isArray(urls)?urls:[urls||fallback];
+  if(!list.length||list.length>10||list.some(u=>typeof u!=='string'||(u!==fallback&&!/^https:\/\/res\.cloudinary\.com\//i.test(u))))throw new Error('Geçersiz banner listesi (1–10 görsel).');
+  const values=[...new Set(list)];
+  const patch={scholarshipBannerImages:values,scholarshipBannerImage:values[0]===fallback?'':values[0]};
+  await setDoc(doc(db,'siteConfig','settings'),{...patch,updatedAt:serverTimestamp()},{merge:true});
   let local={};try{local=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){}
-  const next={...local,scholarshipBannerImage:value};
+  const next={...local,...patch};
   localStorage.setItem(SETTINGS_KEY,JSON.stringify(next));
   emit('tsa:settings-updated',next);
-  return value;
+  return values;
 }
 window.TSAFirebaseSite={loadAll,loadSiteContent,saveSiteContent,loadHero,saveHero,loadSettings,saveSettings,saveScholarshipBanner};
 
