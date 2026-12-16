@@ -109,7 +109,18 @@ async function loadAll(){
   await loadSettings();
 }
 
-window.TSAFirebaseSite={loadAll,loadSiteContent,saveSiteContent,loadHero,saveHero,loadSettings,saveSettings};
+async function saveScholarshipBanner(url){
+  await requireAdmin();
+  const value=String(url||'');
+  if(value&&!/^https:\/\/res\.cloudinary\.com\//i.test(value))throw new Error('Geçersiz görsel adresi.');
+  await setDoc(doc(db,'siteConfig','settings'),{scholarshipBannerImage:value,updatedAt:serverTimestamp()},{merge:true});
+  let local={};try{local=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){}
+  const next={...local,scholarshipBannerImage:value};
+  localStorage.setItem(SETTINGS_KEY,JSON.stringify(next));
+  emit('tsa:settings-updated',next);
+  return value;
+}
+window.TSAFirebaseSite={loadAll,loadSiteContent,saveSiteContent,loadHero,saveHero,loadSettings,saveSettings,saveScholarshipBanner};
 
 if(typeof auth.authStateReady==='function'){
   auth.authStateReady().then(()=>{if(auth.currentUser)loadAll().catch(err=>console.error('Site Firebase yükleme hatası:',err))});
