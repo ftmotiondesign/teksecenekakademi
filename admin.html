@@ -406,7 +406,16 @@ if(sessionStorage.getItem('tsa_admin_session_v1')!=='1'&&localStorage.getItem('t
       <button class="secondary" id="resetHero">Varsayılana Dön</button>
     </div>
     <div class="hint"><b>Önerilen banner ölçüsü: 1920 × 720 px</b><br>JPG veya PNG kullanabilirsiniz. Görsel seçilmeden mevcut banner değişmez.</div>
-    <div id="heroAdminList" class="banner-grid"></div>
+    <div class="box" style="margin:14px 0">
+<h3>Bursluluk Sınavı Bannerı</h3>
+<p>Önerilen oran: 16:9 · JPG, PNG veya WebP. Başvuru bağlantısı değişmez.</p>
+<img id="scholarshipBannerPreview" src="bursluluk-banner-yeni-2027.jpg" alt="Bursluluk bannerı" style="display:block;width:100%;max-width:560px;border-radius:12px;margin:12px 0">
+<label>Yeni görsel seç <input id="scholarshipBannerFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="primary" id="saveScholarshipBanner">Görseli Yükle ve Kaydet</button><button type="button" class="secondary" id="resetScholarshipBanner">Orijinal Görsele Dön</button></div>
+<p id="scholarshipBannerStatus" role="status"></p>
+<small>Yükleme, Galeri Yönetimi bölümündeki Cloudinary ayarlarını kullanır.</small>
+</div>
+<div id="heroAdminList" class="banner-grid"></div>
     <div id="heroEditor" class="banner-editor"></div>
   </div>
 </section>
@@ -1253,6 +1262,44 @@ window.addEventListener('tsa:simple-content-updated',function(e){var t=e.detail&
 window.addEventListener('tsa:site-content-updated',function(){renderSiteContentEditor();});
 window.addEventListener('tsa:hero-updated',function(){renderHeroAdmin();});
 window.addEventListener('tsa:settings-updated',function(){renderSiteSettings();});
+function renderScholarshipBanner(){
+ var s=get(SETTINGS_KEY,{}),p=el('scholarshipBannerPreview');
+ if(p)p.src=s.scholarshipBannerImage||'bursluluk-banner-yeni-2027.jpg';
+}
+window.addEventListener('tsa:settings-updated',renderScholarshipBanner);
+renderScholarshipBanner();
+var scholarshipFile=el('scholarshipBannerFile');
+var scholarshipPending=null,scholarshipPreviewUrl='';
+scholarshipFile.addEventListener('change',function(){
+ var f=this.files[0];scholarshipPending=null;
+ if(scholarshipPreviewUrl)URL.revokeObjectURL(scholarshipPreviewUrl);
+ if(!f){renderScholarshipBanner();return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20*1024*1024){
+ this.value='';renderScholarshipBanner();el('scholarshipBannerStatus').textContent='JPG, PNG veya WebP seçin (en fazla 20 MB).';return;
+ }
+ scholarshipPending=f;scholarshipPreviewUrl=URL.createObjectURL(f);el('scholarshipBannerPreview').src=scholarshipPreviewUrl;
+ el('scholarshipBannerStatus').textContent='Önizleme hazır. Yayınlamak için Kaydet düğmesine basın.';
+});
+async function changeScholarshipBanner(reset){
+ var save=el('saveScholarshipBanner'),restore=el('resetScholarshipBanner'),status=el('scholarshipBannerStatus');
+ if(save.disabled)return;
+ if(!reset&&!scholarshipPending){status.textContent='Önce bir görsel seçin.';return;}
+ if(reset&&!confirm('Orijinal bursluluk bannerına dönülsün mü?'))return;
+ save.disabled=restore.disabled=scholarshipFile.disabled=true;
+ try{
+ if(!window.TSAFirebaseSite||!window.TSAFirebaseSite.saveScholarshipBanner)throw new Error('Firebase bağlantısı henüz hazır değil.');
+ status.textContent='Kaydediliyor...';
+ var url='';
+ if(!reset){var up=await uploadGalleryFileToCloudinary(scholarshipPending);if(up.resourceType!=='image')throw new Error('Geçerli bir görsel yüklenemedi.');url=up.url;}
+ await window.TSAFirebaseSite.saveScholarshipBanner(url);
+ scholarshipPending=null;scholarshipFile.value='';if(scholarshipPreviewUrl){URL.revokeObjectURL(scholarshipPreviewUrl);scholarshipPreviewUrl='';}
+ renderScholarshipBanner();status.textContent='Banner kaydedildi.';
+ }catch(e){status.textContent='Kaydedilemedi: '+e.message;}
+ finally{save.disabled=restore.disabled=scholarshipFile.disabled=false;}
+}
+el('saveScholarshipBanner').addEventListener('click',function(){changeScholarshipBanner(false)});
+el('resetScholarshipBanner').addEventListener('click',function(){changeScholarshipBanner(true)});
+
 window.addEventListener('tsa:gallery-updated',function(){renderGalleryAdmin();});
 window.addEventListener('tsa:firebase-error',function(e){console.error('Firebase senkronizasyon hatası:',e.detail)});
 
@@ -1900,7 +1947,7 @@ window.addEventListener('load',function(){setTimeout(updateFirebaseSystemStatus,
 <script type="module" src="firebase-portal-admin.js?v=4"></script>
 <script type="module" src="firebase-result-categories-admin.js?v=2"></script>
 <script type="module" src="firebase-simple-content-admin.js?v=2"></script>
-<script type="module" src="firebase-site-admin.js?v=6"></script>
+<script type="module" src="firebase-site-admin.js?v=7"></script>
 <script type="module" src="firebase-gallery-admin.js?v=5"></script>
 <script>
 document.addEventListener('click',async function(e){
