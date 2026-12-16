@@ -97,9 +97,10 @@ footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{displa
   }
   #heroSlider.hero-slider:has(.hero-scholarship.active) {
     min-height:0; height:auto; padding:0 0 26px;
+    max-width:min(1400px, calc(min(64vh,640px) * 1.7777778));
   }
   #heroSlider .hero-scholarship-link img {
-    width:100%; height:auto; max-height:min(64vh,640px);
+    width:100%; height:auto; max-height:none;
     object-fit:contain; object-position:center;
   }
 }
