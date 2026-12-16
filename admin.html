@@ -39,7 +39,7 @@ input,select,textarea{border:1px solid #dddfea;border-radius:9px;padding:10px;ba
 .gallery-admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery-admin-form .full{grid-column:1/-1}.gallery-admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery-admin-card{border:1px solid #ececf2;border-radius:15px;overflow:hidden;background:#fff}.gallery-admin-media{height:160px;background:#eef0f7;display:flex;align-items:center;justify-content:center;overflow:hidden}.gallery-admin-media img,.gallery-admin-media video{width:100%;height:100%;object-fit:cover}.gallery-admin-body{padding:13px}.gallery-admin-body h3{margin:0 0 5px;color:var(--navy);font-size:15px}.gallery-admin-body p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.45}.gallery-admin-actions{display:flex;gap:7px;flex-wrap:wrap}.gallery-edit-modal{position:fixed;inset:0;background:#15122f99;z-index:1001;display:none;align-items:center;justify-content:center;padding:20px}.gallery-edit-modal.show{display:flex}.gallery-edit-card{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 70px #0005}.gallery-edit-preview{width:100%;height:240px;background:#eef0f7;border-radius:14px;overflow:hidden;margin:12px 0}.gallery-edit-preview img,.gallery-edit-preview video{width:100%;height:100%;object-fit:contain}.gallery-edit-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}@media(max-width:1000px){.gallery-admin-grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.gallery-admin-form{grid-template-columns:1fr}.gallery-admin-form .full{grid-column:auto}.gallery-admin-grid{grid-template-columns:1fr}}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.mini-stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.nav{display:flex;overflow:auto}.nav button,.nav a{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.mini-stats{grid-template-columns:1fr 1fr}.dashboard-grid,.dashboard-grid.two,.bulk-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr}main{padding:16px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{align-items:flex-start;flex-direction:column}.top-actions{justify-content:flex-start}}
 </style>
-</head>
+<style>[data-stat-link]{cursor:pointer;transition:box-shadow .15s,transform .15s}[data-stat-link]:hover,[data-stat-link]:focus-visible{box-shadow:0 0 0 2px #f28a00;transform:translateY(-2px)}[data-stat-link]:focus-visible{outline:2px solid #292557;outline-offset:2px}</style></head>
 <body>
 <script>
 if(sessionStorage.getItem('tsa_admin_session_v1')!=='1'&&localStorage.getItem('tsa_admin_remember_v1')!=='1'){location.replace('login.html');}
@@ -72,19 +72,19 @@ if(sessionStorage.getItem('tsa_admin_session_v1')!=='1'&&localStorage.getItem('t
 
 <section id="dashboard" class="section">
 <div class="stats">
-<div class="stat"><span>Yeni Başvuru</span><strong id="statNew">0</strong><small>İşlem bekleyen</small></div>
-<div class="stat"><span>Toplam Başvuru</span><strong id="statTotal">0</strong><small>Tüm başvurular</small></div>
-<div class="stat"><span>Kayıt Olan</span><strong id="statWon">0</strong><small>Dönüşen başvuru</small></div>
-<div class="stat"><span>Yayınlanan Sonuç</span><strong id="statResults">0</strong><small>Toplam öğrenci sonucu</small></div>
-<div class="stat"><span>Aktif Sınav</span><strong id="statExams">0</strong><small>Farklı sınav sayısı</small></div>
-<div class="stat"><span>Aktif Kategori</span><strong id="statCats">0</strong><small>Sonuç kategorileri</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statNew"><span>Yeni Başvuru</span><strong id="statNew">0</strong><small>İşlem bekleyen</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statTotal"><span>Toplam Başvuru</span><strong id="statTotal">0</strong><small>Tüm başvurular</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statWon"><span>Kayıt Olan</span><strong id="statWon">0</strong><small>Dönüşen başvuru</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statResults"><span>Yayınlanan Sonuç</span><strong id="statResults">0</strong><small>Toplam öğrenci sonucu</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statExams"><span>Aktif Sınav</span><strong id="statExams">0</strong><small>Farklı sınav sayısı</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statCats"><span>Aktif Kategori</span><strong id="statCats">0</strong><small>Sonuç kategorileri</small></div>
 </div>
 
 <div class="mini-stats">
-<div class="stat"><span>Bugünkü Başvuru</span><strong id="statToday">0</strong><small>Bugün gelen</small></div>
-<div class="stat"><span>Bursluluk</span><strong id="statScholar">0</strong><small>Toplam bursluluk</small></div>
-<div class="stat"><span>Deneme Sınavı</span><strong id="statTrial">0</strong><small>Toplam deneme</small></div>
-<div class="stat"><span>Ön Kayıt</span><strong id="statPre">0</strong><small>Toplam ön kayıt</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statToday"><span>Bugünkü Başvuru</span><strong id="statToday">0</strong><small>Bugün gelen</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statScholar"><span>Bursluluk</span><strong id="statScholar">0</strong><small>Toplam bursluluk</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statTrial"><span>Deneme Sınavı</span><strong id="statTrial">0</strong><small>Toplam deneme</small></div>
+<div class="stat" role="button" tabindex="0" data-stat-link="statPre"><span>Ön Kayıt</span><strong id="statPre">0</strong><small>Toplam ön kayıt</small></div>
 </div>
 
 <div class="dashboard-grid">
@@ -197,7 +197,7 @@ if(sessionStorage.getItem('tsa_admin_session_v1')!=='1'&&localStorage.getItem('t
 
 <section id="applications" class="section"><div class="box">
 <div class="section-head"><div><h2>Başvurular</h2><small>Ön kayıt, bursluluk, deneme ve seviye tespit.</small></div><button class="secondary" id="exportApps">Excel İndir (.xlsx)</button></div>
-<div class="toolbar"><input id="appSearch" placeholder="Ad, telefon, başvuru no ara"><select id="appType"><option value="">Tüm Türler</option><option>Ön Kayıt</option><option>Bursluluk</option><option>Deneme Sınavı</option><option>Seviye Tespit</option></select><select id="appStatus"><option value="">Tüm Durumlar</option><option>Yeni Başvuru</option><option>Arandı</option><option>Görüşüldü</option><option>Kayıt Oldu</option><option>Kayıt Olmadı</option></select></div>
+<div class="toolbar"><input id="appSearch" placeholder="Ad, telefon, başvuru no ara"><select id="appType"><option value="">Tüm Türler</option><option>Ön Kayıt</option><option>Bursluluk</option><option>Deneme Sınavı</option><option>Seviye Tespit</option></select><select id="appDate" aria-label="Başvuru tarihi filtresi"><option value="">Tüm Tarihler</option><option value="today">Bugün</option></select><select id="appStatus"><option value="">Tüm Durumlar</option><option>Yeni Başvuru</option><option>Arandı</option><option>Görüşüldü</option><option>Kayıt Oldu</option><option>Kayıt Olmadı</option></select></div>
 <div class="table-wrap"><table class="table"><thead><tr><th>Başvuru Tarihi</th><th>No/Tür</th><th>Öğrenci Ad Soyad</th><th>T.C. Kimlik No</th><th>Veli Ad Soyad</th><th>Veli Telefonu</th><th>2. Telefon</th><th>Sınıf</th><th>Sınav Tarihi</th><th>Sınav Saati</th><th>İlçe / Okul</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="appsBody"></tbody></table></div>
 </div></section>
 
@@ -675,7 +675,7 @@ function updateFirebaseSystemStatus(){
 function appExamDate(x){var m=String(x.not||'').match(/Sınav tarihi:\s*([^|]+)/i);return x.sinavTarihi||(m?m[1].trim():'');}
 function appExamTime(x){var m=String(x.not||'').match(/Sınav saati:\s*([^|]+)/i);return x.sinavSaati||(m?m[1].trim():'');}
 function appSecondPhone(x){var m=String(x.not||'').match(/2\. telefon:\s*([^|]+)/i);return x.ikinciTelefon||(m?m[1].trim():'');}
-function renderApps(){var q=el('appSearch').value.toLowerCase(),type=el('appType').value,status=el('appStatus').value;var a=get(APP_KEY,[]).filter(function(x){return(!q||[x.ad,x.veliAd,x.telefon,appSecondPhone(x),x.okul,x.basvuruNo,appExamDate(x),appExamTime(x)].join(' ').toLowerCase().indexOf(q)>-1)&&(!type||x.type===type)&&(!status||x.status===status)});el('appsBody').innerHTML=a.length?a.map(function(x){return '<tr><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('tr-TR'):'-')+'</td><td><b>'+esc(x.basvuruNo)+'</b><br>'+esc(x.type)+'</td><td>'+esc(x.ad||'-')+'</td><td>'+(x.tcKimlikVar?'<button type="button" class="secondary" data-tc-read="'+esc(x.id)+'">Göster</button>':'-')+'</td><td>'+esc(x.veliAd||'-')+'</td><td>'+esc(x.telefon)+'</td><td>'+esc(appSecondPhone(x)||'-')+'</td><td>'+esc(x.sinif)+'</td><td>'+esc(appExamDate(x)||'-')+'</td><td>'+esc(appExamTime(x)||'-')+'</td><td><b>'+esc(x.ilce||'-')+'</b><br><small>'+esc(x.okul||'-')+'</small></td><td><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-status="'+esc(x.id)+'"><option'+(x.status==='Yeni Başvuru'?' selected':'')+'>Yeni Başvuru</option><option'+(x.status==='Arandı'?' selected':'')+'>Arandı</option><option'+(x.status==='Görüşüldü'?' selected':'')+'>Görüşüldü</option><option'+(x.status==='Kayıt Oldu'?' selected':'')+'>Kayıt Oldu</option><option'+(x.status==='Kayıt Olmadı'?' selected':'')+'>Kayıt Olmadı</option></select><button class="primary" data-saveapp="'+esc(x.id)+'">Kaydet</button></div></td><td><button class="danger" data-delapp="'+esc(x.id)+'">Sil</button></td></tr>'}).join(''):'<tr><td colspan="13" class="empty">Başvuru bulunamadı.</td></tr>'}
+function renderApps(){var q=el('appSearch').value.toLowerCase(),type=el('appType').value,status=el('appStatus').value;var a=get(APP_KEY,[]).filter(function(x){return(!el('appDate').value||(x.createdAt&&new Date(x.createdAt).toDateString()===new Date().toDateString()))&&(!q||[x.ad,x.veliAd,x.telefon,appSecondPhone(x),x.okul,x.basvuruNo,appExamDate(x),appExamTime(x)].join(' ').toLowerCase().indexOf(q)>-1)&&(!type||x.type===type)&&(!status||x.status===status)});el('appsBody').innerHTML=a.length?a.map(function(x){return '<tr><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('tr-TR'):'-')+'</td><td><b>'+esc(x.basvuruNo)+'</b><br>'+esc(x.type)+'</td><td>'+esc(x.ad||'-')+'</td><td>'+(x.tcKimlikVar?'<button type="button" class="secondary" data-tc-read="'+esc(x.id)+'">Göster</button>':'-')+'</td><td>'+esc(x.veliAd||'-')+'</td><td>'+esc(x.telefon)+'</td><td>'+esc(appSecondPhone(x)||'-')+'</td><td>'+esc(x.sinif)+'</td><td>'+esc(appExamDate(x)||'-')+'</td><td>'+esc(appExamTime(x)||'-')+'</td><td><b>'+esc(x.ilce||'-')+'</b><br><small>'+esc(x.okul||'-')+'</small></td><td><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select data-status="'+esc(x.id)+'"><option'+(x.status==='Yeni Başvuru'?' selected':'')+'>Yeni Başvuru</option><option'+(x.status==='Arandı'?' selected':'')+'>Arandı</option><option'+(x.status==='Görüşüldü'?' selected':'')+'>Görüşüldü</option><option'+(x.status==='Kayıt Oldu'?' selected':'')+'>Kayıt Oldu</option><option'+(x.status==='Kayıt Olmadı'?' selected':'')+'>Kayıt Olmadı</option></select><button class="primary" data-saveapp="'+esc(x.id)+'">Kaydet</button></div></td><td><button class="danger" data-delapp="'+esc(x.id)+'">Sil</button></td></tr>'}).join(''):'<tr><td colspan="13" class="empty">Başvuru bulunamadı.</td></tr>'}
 
 function renderPeople(){
  var q=(el('peopleSearch')?el('peopleSearch').value:'').toLowerCase();
@@ -1460,13 +1460,24 @@ if(el('galleryEditSave'))el('galleryEditSave').addEventListener('click',saveGall
 if(el('galleryEditModal'))el('galleryEditModal').addEventListener('click',function(e){if(e.target===this)closeGalleryEdit()});
 
 
+function openStatLink(id){
+ var types={statScholar:'Bursluluk',statTrial:'Deneme Sınavı',statPre:'Ön Kayıt'};
+ if(id==='statResults'||id==='statExams'){el('resultSearch').value='';el('examFilter').value='';showPage('results');return;}
+ if(id==='statCats'){showPage('result-categories');return;}
+ el('appSearch').value='';el('appType').value=types[id]||'';el('appStatus').value=id==='statNew'?'Yeni Başvuru':id==='statWon'?'Kayıt Oldu':'';el('appDate').value=id==='statToday'?'today':'';
+ showPage('applications');
+}
+document.querySelectorAll('[data-stat-link]').forEach(function(card){
+ card.addEventListener('click',function(){openStatLink(card.dataset.statLink)});
+ card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openStatLink(card.dataset.statLink)}});
+});
 document.getElementById('nav').addEventListener('click',function(e){var b=e.target.closest('button[data-page]');if(!b)return;showPage(b.getAttribute('data-page'))});
 window.addEventListener('hashchange',function(){showPage(location.hash.slice(1)||'dashboard')});
 document.body.addEventListener('click',function(e){
  var q=e.target.closest('[data-dashgo]');
  if(q){showPage(q.getAttribute('data-dashgo'));return;}
 });
-['appSearch','appType','appStatus'].forEach(function(id){el(id).addEventListener('input',renderApps)});
+['appSearch','appType','appStatus','appDate'].forEach(function(id){el(id).addEventListener('input',renderApps)});
 if(el('peopleSearch'))el('peopleSearch').addEventListener('input',renderPeople);
 if(el('showStudents'))el('showStudents').addEventListener('click',function(){el('studentsPanel').style.display='block';el('parentsPanel').style.display='none';this.className='primary';el('showParents').className='secondary';});
 if(el('showParents'))el('showParents').addEventListener('click',function(){el('studentsPanel').style.display='none';el('parentsPanel').style.display='block';this.className='primary';el('showStudents').className='secondary';});
