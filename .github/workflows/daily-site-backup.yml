@@ -1,0 +1,23 @@
+name: Daily site backup
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive tracked site files
+        run: git archive --format=zip --output="$RUNNER_TEMP/teksecenek-site.zip" HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teksecenek-site-${{ github.run_id }}
+          path: ${{ runner.temp }}/teksecenek-site.zip
+          retention-days: 30
+          if-no-files-found: error
