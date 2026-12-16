@@ -530,6 +530,18 @@ function loadManagedHero(){
 loadManagedHero();
 window.addEventListener('tsa:hero-updated',loadManagedHero);
 window.addEventListener('tsa:settings-updated',applySiteSettings);
+function applyScholarshipBanner(){
+ const img=document.querySelector('.hero-scholarship-link img');
+ if(!img)return;
+ const fallback='bursluluk-banner-yeni-2027.jpg';
+ let settings={};try{settings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){}
+ const url=String(settings.scholarshipBannerImage||'');
+ const target=/^https:\/\/res\.cloudinary\.com\//i.test(url)?url:fallback;
+ img.onerror=function(){img.onerror=null;img.src=fallback;};
+ if(img.getAttribute('src')!==target)img.src=target;
+}
+window.addEventListener('tsa:settings-updated',applyScholarshipBanner);
+applyScholarshipBanner();
 const heroSlides=[...document.querySelectorAll('.hero-slide')];
 const heroDots=document.getElementById('heroDots');
 let heroIndex=0,heroTimer=null;
